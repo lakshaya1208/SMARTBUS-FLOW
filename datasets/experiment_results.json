@@ -1,0 +1,188 @@
+{
+  "label": "SIMULATED paired experiment",
+  "runs": 12,
+  "simulated_minutes": 60,
+  "runs_with_positive_bus_co2_avoided": 12,
+  "runs_with_positive_net_co2_avoided": 6,
+  "summary": {
+    "grants": {
+      "mean": 16.417,
+      "min": 11,
+      "max": 22
+    },
+    "signal_idle_conventional_min": {
+      "mean": 12.161,
+      "min": 6.73,
+      "max": 16.88
+    },
+    "signal_idle_smartbus_min": {
+      "mean": 7.218,
+      "min": 2.42,
+      "max": 11.68
+    },
+    "passenger_wait_min_avoided": {
+      "mean": 189.875,
+      "min": 1.6,
+      "max": 498.4
+    },
+    "cross_vehicle_delay_min": {
+      "mean": 30.5,
+      "min": 24.0,
+      "max": 40.4
+    },
+    "bus_co2_avoided_kg": {
+      "mean": 0.798,
+      "min": 0.011,
+      "max": 1.977
+    },
+    "net_co2_avoided_kg": {
+      "mean": 0.082,
+      "min": -0.646,
+      "max": 1.147
+    }
+  },
+  "sensitivity": [
+    {
+      "cross_arrival_veh_per_s": 0.03,
+      "mean_net_co2_avoided_kg": 0.584
+    },
+    {
+      "cross_arrival_veh_per_s": 0.05,
+      "mean_net_co2_avoided_kg": 0.44
+    },
+    {
+      "cross_arrival_veh_per_s": 0.1,
+      "mean_net_co2_avoided_kg": 0.082
+    },
+    {
+      "cross_arrival_veh_per_s": 0.15,
+      "mean_net_co2_avoided_kg": -0.276
+    },
+    {
+      "cross_arrival_veh_per_s": 0.2,
+      "mean_net_co2_avoided_kg": -0.634
+    }
+  ],
+  "rows": [
+    {
+      "seed": 100,
+      "grants": 15,
+      "signal_idle_conventional_min": 13.97,
+      "signal_idle_smartbus_min": 7.97,
+      "passenger_wait_min_avoided": 261.3,
+      "cross_vehicle_delay_min": 26.0,
+      "bus_co2_avoided_kg": 0.987,
+      "net_co2_avoided_kg": 0.377
+    },
+    {
+      "seed": 101,
+      "grants": 15,
+      "signal_idle_conventional_min": 10.33,
+      "signal_idle_smartbus_min": 10.52,
+      "passenger_wait_min_avoided": 1.6,
+      "cross_vehicle_delay_min": 28.0,
+      "bus_co2_avoided_kg": 0.011,
+      "net_co2_avoided_kg": -0.646
+    },
+    {
+      "seed": 102,
+      "grants": 14,
+      "signal_idle_conventional_min": 10.47,
+      "signal_idle_smartbus_min": 6.8,
+      "passenger_wait_min_avoided": 163.4,
+      "cross_vehicle_delay_min": 25.47,
+      "bus_co2_avoided_kg": 0.512,
+      "net_co2_avoided_kg": -0.086
+    },
+    {
+      "seed": 103,
+      "grants": 22,
+      "signal_idle_conventional_min": 14.15,
+      "signal_idle_smartbus_min": 10.12,
+      "passenger_wait_min_avoided": 154.4,
+      "cross_vehicle_delay_min": 35.2,
+      "bus_co2_avoided_kg": 0.625,
+      "net_co2_avoided_kg": -0.201
+    },
+    {
+      "seed": 104,
+      "grants": 15,
+      "signal_idle_conventional_min": 11.45,
+      "signal_idle_smartbus_min": 7.3,
+      "passenger_wait_min_avoided": 139.0,
+      "cross_vehicle_delay_min": 26.4,
+      "bus_co2_avoided_kg": 0.682,
+      "net_co2_avoided_kg": 0.062
+    },
+    {
+      "seed": 105,
+      "grants": 21,
+      "signal_idle_conventional_min": 14.92,
+      "signal_idle_smartbus_min": 11.68,
+      "passenger_wait_min_avoided": 132.9,
+      "cross_vehicle_delay_min": 39.07,
+      "bus_co2_avoided_kg": 0.461,
+      "net_co2_avoided_kg": -0.456
+    },
+    {
+      "seed": 106,
+      "grants": 14,
+      "signal_idle_conventional_min": 6.73,
+      "signal_idle_smartbus_min": 5.9,
+      "passenger_wait_min_avoided": 36.8,
+      "cross_vehicle_delay_min": 28.93,
+      "bus_co2_avoided_kg": 0.137,
+      "net_co2_avoided_kg": -0.542
+    },
+    {
+      "seed": 107,
+      "grants": 15,
+      "signal_idle_conventional_min": 11.93,
+      "signal_idle_smartbus_min": 3.28,
+      "passenger_wait_min_avoided": 325.3,
+      "cross_vehicle_delay_min": 28.13,
+      "bus_co2_avoided_kg": 1.423,
+      "net_co2_avoided_kg": 0.762
+    },
+    {
+      "seed": 108,
+      "grants": 13,
+      "signal_idle_conventional_min": 9.75,
+      "signal_idle_smartbus_min": 5.82,
+      "passenger_wait_min_avoided": 133.8,
+      "cross_vehicle_delay_min": 29.07,
+      "bus_co2_avoided_kg": 0.647,
+      "net_co2_avoided_kg": -0.035
+    },
+    {
+      "seed": 109,
+      "grants": 20,
+      "signal_idle_conventional_min": 16.65,
+      "signal_idle_smartbus_min": 4.58,
+      "passenger_wait_min_avoided": 498.4,
+      "cross_vehicle_delay_min": 35.33,
+      "bus_co2_avoided_kg": 1.977,
+      "net_co2_avoided_kg": 1.147
+    },
+    {
+      "seed": 110,
+      "grants": 22,
+      "signal_idle_conventional_min": 16.88,
+      "signal_idle_smartbus_min": 10.22,
+      "passenger_wait_min_avoided": 225.4,
+      "cross_vehicle_delay_min": 40.4,
+      "bus_co2_avoided_kg": 1.085,
+      "net_co2_avoided_kg": 0.136
+    },
+    {
+      "seed": 111,
+      "grants": 11,
+      "signal_idle_conventional_min": 8.7,
+      "signal_idle_smartbus_min": 2.42,
+      "passenger_wait_min_avoided": 206.2,
+      "cross_vehicle_delay_min": 24.0,
+      "bus_co2_avoided_kg": 1.034,
+      "net_co2_avoided_kg": 0.47
+    }
+  ]
+}

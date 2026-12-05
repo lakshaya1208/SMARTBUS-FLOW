@@ -1,0 +1,10 @@
+# The stack this release was tested with (Python 3.13)
+starlette>=0.40
+uvicorn>=0.30
+pydantic>=2.7
+pandas>=2.2
+numpy>=1.26
+scikit-learn>=1.5
+joblib>=1.4
+requests>=2.31
+pytest>=8

@@ -1,0 +1,5 @@
+# Full project stack. FastAPI and SQLAlchemy are picked up automatically when installed.
+# Note: those two adapters were NOT run in the build environment - run the tests after installing.
+-r requirements-core.txt
+fastapi>=0.115
+sqlalchemy>=2.0
