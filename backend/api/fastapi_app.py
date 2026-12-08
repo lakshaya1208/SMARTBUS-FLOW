@@ -1,7 +1,7 @@
 """FastAPI adapter. Used automatically when FastAPI is installed. Interactive docs at /docs."""
 import contextlib
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, Header, HTTPException, Query, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
@@ -80,6 +80,35 @@ def create_app(service, autostart=True):
     @app.get("/api/recommendations", response_model=S.Recommendations)
     def recommendations():
         return h.recommendations(service)
+
+    def _guard(fn):
+        try:
+            return fn()
+        except h.Forbidden as exc:
+            raise HTTPException(403, str(exc))
+        except h.Invalid as exc:
+            raise HTTPException(422, str(exc))
+
+    @app.get("/api/live", response_model=S.LiveState)
+    def live():
+        return h.live_state(service)
+
+    @app.get("/api/live/export.csv")
+    def live_export():
+        return Response(h.live_csv(service), media_type="text/csv",
+                        headers={"Content-Disposition": "attachment; filename=live_log.csv"})
+
+    @app.post("/api/live/position", response_model=S.LiveState)
+    def live_position(body: S.LivePositionIn, x_live_token: str | None = Header(default=None)):
+        return _guard(lambda: h.live_position(service, body, x_live_token))
+
+    @app.post("/api/live/destination", response_model=S.LiveState)
+    def live_destination(body: S.LiveDestinationIn, x_live_token: str | None = Header(default=None)):
+        return _guard(lambda: h.live_destination(service, body, x_live_token))
+
+    @app.post("/api/live/reset", response_model=S.LiveState)
+    def live_reset(x_live_token: str | None = Header(default=None)):
+        return _guard(lambda: h.live_reset(service, x_live_token))
 
     if C.FRONTEND_DIST.exists():
         app.mount("/", StaticFiles(directory=C.FRONTEND_DIST, html=True), name="frontend")

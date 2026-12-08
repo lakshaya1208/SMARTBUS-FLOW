@@ -6,7 +6,7 @@ const HALO = { Moderate: "#fbbf24", High: "#f87171" };
 let loader;
 
 // Leaflet is loaded from a free CDN; if that fails (offline) the built-in schematic map is used.
-function loadLeaflet() {
+export function loadLeaflet() {
   if (window.L) return Promise.resolve(window.L);
   loader ||= new Promise((resolve, reject) => {
     const css = Object.assign(document.createElement("link"), { rel: "stylesheet", href: `${CDN}.min.css` });

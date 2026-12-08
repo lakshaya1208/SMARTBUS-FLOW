@@ -33,6 +33,7 @@ async function buildCss() {
 
 await fs.mkdir("dist", { recursive: true });
 await fs.copyFile("index.html", "dist/index.html");
+await fs.copyFile("track.html", "dist/track.html");
 const options = {
   entryPoints: ["src/main.jsx"], bundle: true, outfile: "dist/app.js", jsx: "automatic", format: "iife",
   minify: !watch, define: { "process.env.NODE_ENV": watch ? '"development"' : '"production"' }, logLevel: "info",

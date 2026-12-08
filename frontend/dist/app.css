@@ -230,6 +230,9 @@
   .ml-1 {
     margin-left: var(--spacing);
   }
+  .block {
+    display: block;
+  }
   .flex {
     display: flex;
   }
@@ -259,6 +262,9 @@
   }
   .h-4 {
     height: calc(var(--spacing) * 4);
+  }
+  .h-\[26rem\] {
+    height: 26rem;
   }
   .h-\[30rem\] {
     height: 30rem;
@@ -304,6 +310,9 @@
   }
   .transform {
     transform: var(--tw-rotate-x,) var(--tw-rotate-y,) var(--tw-rotate-z,) var(--tw-skew-x,) var(--tw-skew-y,);
+  }
+  .list-decimal {
+    list-style-type: decimal;
   }
   .list-disc {
     list-style-type: disc;
@@ -437,6 +446,12 @@
   }
   .border-accent {
     border-color: var(--color-accent);
+  }
+  .border-accent\/30 {
+    border-color: color-mix(in srgb, #22d3ee 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-accent) 30%, transparent);
+    }
   }
   .border-accent\/40 {
     border-color: color-mix(in srgb, #22d3ee 40%, transparent);

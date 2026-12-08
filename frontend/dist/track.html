@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMARTBUS FLOW - GPS tracker</title>
+<style>
+ body{margin:0;background:#0a111f;color:#e6eefb;font:16px/1.5 system-ui,sans-serif;padding:20px;max-width:30rem}
+ h1{font-size:1.2rem;color:#22d3ee} label{display:block;margin-top:12px;font-size:.85rem;color:#8fa3c2}
+ input{width:100%;box-sizing:border-box;padding:10px;border-radius:6px;border:1px solid #203252;background:#0f1a2b;color:#e6eefb;font-size:1rem}
+ button{margin-top:16px;width:100%;padding:14px;font-size:1.05rem;border-radius:8px;border:1px solid #22d3ee;background:#15233a;color:#22d3ee}
+ dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin-top:16px} dt{color:#8fa3c2} dd{margin:0;text-align:right}
+ .warn{border:1px solid #fbbf24;color:#fbbf24;padding:8px 10px;border-radius:6px;margin:12px 0;font-size:.9rem} .err{color:#f87171}
+</style></head>
+<body>
+<h1>SMARTBUS FLOW GPS tracker</h1>
+<p>Sends this device's real GPS position to the dashboard (Real Data page). Keep this page open and the screen on.</p>
+<div id="secure" class="warn" hidden>This page is not on HTTPS, so the browser will block GPS. Use the deployed https:// address, or open it on the same computer via localhost.</div>
+<label>Device name<input id="dev" value="phone-1" maxlength="40"></label>
+<label>Passengers on board (optional, you can change it any time)<input id="pax" type="number" min="0" max="200" value="0"></label>
+<label>Access token (only if the server requires one)<input id="tok" type="password" autocomplete="off"></label>
+<button id="go">Start sending location</button>
+<dl>
+ <dt>State</dt><dd id="st">stopped</dd><dt>Position</dt><dd id="pos">-</dd><dt>Accuracy</dt><dd id="acc">-</dd>
+ <dt>Speed</dt><dd id="spd">-</dd><dt>Sent</dt><dd id="sent">0</dd><dt>Last reply</dt><dd id="rep">-</dd>
+</dl>
+<script>
+const $=id=>document.getElementById(id);
+let watch=null,last=0,sent=0,lock=null;
+if(!window.isSecureContext)$("secure").hidden=false;
+async function send(p){
+  const body={lat:p.coords.latitude,lon:p.coords.longitude,accuracy_m:p.coords.accuracy,
+    timestamp:p.timestamp/1000,device_id:$("dev").value||"phone-1",passengers:parseInt($("pax").value)||0};
+  if(p.coords.speed!=null&&!isNaN(p.coords.speed))body.speed_kmh=Math.max(0,p.coords.speed*3.6);
+  const h={"Content-Type":"application/json"};if($("tok").value)h["X-Live-Token"]=$("tok").value;
+  try{
+    const r=await fetch("/api/live/position",{method:"POST",headers:h,body:JSON.stringify(body)});
+    if(r.ok){sent++;$("sent").textContent=sent;$("rep").textContent="accepted";$("rep").className="";}
+    else{const j=await r.json().catch(()=>({}));$("rep").textContent=r.status+" "+(typeof j.detail==="string"?j.detail:"rejected");$("rep").className="err";}
+  }catch(e){$("rep").textContent="network error";$("rep").className="err";}
+}
+$("go").onclick=async()=>{
+  if(watch!==null){navigator.geolocation.clearWatch(watch);watch=null;$("go").textContent="Start sending location";$("st").textContent="stopped";if(lock)lock.release();return;}
+  if(!navigator.geolocation){$("st").textContent="GPS not supported";return;}
+  try{if(navigator.wakeLock)lock=await navigator.wakeLock.request("screen");}catch(e){}
+  $("go").textContent="Stop";$("st").textContent="waiting for GPS...";
+  watch=navigator.geolocation.watchPosition(p=>{
+    $("st").textContent="tracking";$("pos").textContent=p.coords.latitude.toFixed(5)+", "+p.coords.longitude.toFixed(5);
+    $("acc").textContent=Math.round(p.coords.accuracy)+" m";$("spd").textContent=p.coords.speed!=null?(p.coords.speed*3.6).toFixed(1)+" km/h":"n/a";
+    if(Date.now()-last>=2000){last=Date.now();send(p);}
+  },e=>{$("st").textContent="GPS error: "+e.message;},{enableHighAccuracy:true,maximumAge:0,timeout:20000});
+};
+</script></body></html>

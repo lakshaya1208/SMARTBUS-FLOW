@@ -126,3 +126,35 @@ class SimAction(BaseModel):
 class Recommendations(BaseModel):
     sim_time: str
     items: list[dict]
+
+
+class LivePositionIn(BaseModel):
+    lat: float = Field(ge=-90, le=90)
+    lon: float = Field(ge=-180, le=180)
+    speed_kmh: Optional[float] = Field(default=None, ge=0, le=200)
+    accuracy_m: Optional[float] = Field(default=None, ge=0)
+    passengers: Optional[int] = Field(default=None, ge=0, le=200)
+    timestamp: Optional[float] = None
+    device_id: str = Field(default="phone-1", min_length=1, max_length=40)
+
+
+class LiveDestinationIn(BaseModel):
+    lat: float = Field(ge=-90, le=90)
+    lon: float = Field(ge=-180, le=180)
+    name: str = Field(default="Destination", max_length=60)
+
+
+class LiveState(BaseModel):
+    label: str
+    status: str
+    points: int
+    age_s: Optional[float]
+    distance_km: float
+    last: Optional[dict]
+    trail: list[list[float]]
+    destination: Optional[dict]
+    arrived: bool
+    latest_prediction: Optional[dict]
+    distance_to_destination_m: Optional[int]
+    validation: Optional[dict]
+    assumptions: list[str]

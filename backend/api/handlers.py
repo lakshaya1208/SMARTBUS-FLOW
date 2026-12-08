@@ -107,3 +107,47 @@ def sim_stop(svc):
 
 def recommendations(svc):
     return S.Recommendations(sim_time=svc.snapshot["time"], items=svc.recommendations())
+
+
+# ---- real-data mode ----
+class Forbidden(Exception):
+    pass
+
+
+class Invalid(Exception):
+    pass
+
+
+def _check_token(token):
+    import os
+    required = os.getenv("SMARTBUS_LIVE_TOKEN")
+    if required and token != required:
+        raise Forbidden("Missing or wrong live token")
+
+
+def live_state(svc):
+    return S.LiveState(**svc.live.snapshot())
+
+
+def live_position(svc, body, token):
+    from backend.services.live import LiveError
+    _check_token(token)
+    try:
+        return S.LiveState(**svc.live.ingest(body))
+    except LiveError as exc:
+        raise Invalid(str(exc))
+
+
+def live_destination(svc, body, token):
+    _check_token(token)
+    return S.LiveState(**svc.live.set_destination(body.lat, body.lon, body.name))
+
+
+def live_reset(svc, token):
+    _check_token(token)
+    svc.live.reset()
+    return S.LiveState(**svc.live.snapshot())
+
+
+def live_csv(svc):
+    return svc.live.csv_text()

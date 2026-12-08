@@ -121,6 +121,21 @@ on time or nearly empty. A test watches every simulated signal for 3 hours to ch
 emissions benefit is *not* established. Mean net CO2 is about +0.58 kg at 0.03 cross vehicles/s
 and -0.63 kg at 0.2. Re-run with `python -m backend.ml.experiment`.
 
+## Real Data mode (new)
+
+The **Real Data** page shows a real device on the map, separate from the simulated fleet.
+
+* Phone: open `/track.html` on the site's **https** address, allow location, press Start.
+  Browsers block GPS on plain `http://` pages (except `localhost` on the same device), so for a phone use the deployed https site.
+* Hardware: an ESP32 + GPS module can `POST` JSON to `/api/live/position`:
+  `{"lat":12.84,"lon":80.15,"speed_kmh":20,"passengers":12,"timestamp":1765000000}`.
+* Click the map to set a destination. The ETA model predicts the time to reach it, and after arrival the page
+  compares each prediction with the real remaining time, next to a naive distance/speed baseline.
+* Every accepted fix is logged to `datasets/live_log.csv` (download from the page). It contains location data: keep it private.
+* Set the environment variable `SMARTBUS_LIVE_TOKEN` to require a token (header `X-Live-Token`) for writes.
+* The ETA model was trained on simulated data, so expect large errors on real trips. Report that honestly.
+* Not included: real passenger counting, real traffic data, retraining on real data, snapping to real roads.
+
 ## Eco-driving
 
 Rule-based advisory messages only. They never ask a driver to speed or ignore signals.

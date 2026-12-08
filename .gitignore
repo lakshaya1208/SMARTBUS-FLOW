@@ -4,3 +4,4 @@ __pycache__/
 node_modules/
 backend/ml/artifacts/
 backend/database/*.db
+datasets/live_log.csv

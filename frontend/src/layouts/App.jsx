@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { LuLayoutDashboard, LuMap, LuBrainCircuit, LuTrafficCone, LuLeaf, LuInfo, LuPlay, LuPause } from "react-icons/lu";
+import { LuLayoutDashboard, LuMap, LuBrainCircuit, LuTrafficCone, LuLeaf, LuInfo, LuPlay, LuPause, LuMapPin } from "react-icons/lu";
 import { api } from "../services/api.js";
 import { useApi } from "../hooks/useApi.js";
 import Overview from "../pages/Overview.jsx";
@@ -8,11 +8,13 @@ import Predictions from "../pages/Predictions.jsx";
 import Priority from "../pages/Priority.jsx";
 import Sustainability from "../pages/Sustainability.jsx";
 import SystemInfo from "../pages/SystemInfo.jsx";
+import RealData from "../pages/RealData.jsx";
 
 const NAV = [
   ["overview", "Overview", LuLayoutDashboard, Overview], ["fleet", "Live Fleet", LuMap, LiveFleet],
   ["predictions", "AI Predictions", LuBrainCircuit, Predictions], ["priority", "Green Priority", LuTrafficCone, Priority],
-  ["sustainability", "Sustainability", LuLeaf, Sustainability], ["system", "System Information", LuInfo, SystemInfo],
+  ["sustainability", "Sustainability", LuLeaf, Sustainability], ["real", "Real Data", LuMapPin, RealData],
+  ["system", "System Information", LuInfo, SystemInfo],
 ];
 const route = () => window.location.hash.replace("#/", "") || "overview";
 
@@ -55,7 +57,7 @@ export default function App() {
         <header className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <h1 className="text-xl font-semibold">{title}</h1>
           <div className="flex flex-wrap items-center gap-3 text-sm">
-            <span className="rounded border border-warn/40 px-2 py-0.5 text-xs text-warn">SIMULATED DATA</span>
+            {page === "real" ? <span className="rounded border border-accent/40 px-2 py-0.5 text-xs text-accent">REAL DEVICE DATA (simulation runs separately)</span> : <span className="rounded border border-warn/40 px-2 py-0.5 text-xs text-warn">SIMULATED DATA</span>}
             <span className="num flex items-center gap-2 text-muted"><span className={`h-2 w-2 rounded-full ${running ? "bg-good" : "bg-muted"}`} />Sim time {sim.data?.sim_time || "--:--:--"}</span>
             <button onClick={toggle} disabled={!sim.data} className="flex items-center gap-1.5 rounded border border-accent/50 px-3 py-1.5 text-accent transition-colors hover:bg-raised disabled:opacity-40">{running ? <LuPause /> : <LuPlay />}{running ? "Pause simulation" : "Start simulation"}</button>
           </div>

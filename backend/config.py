@@ -11,7 +11,7 @@ SEED = 42
 SIM_START_S = 8 * 3600 + 30 * 60   # simulated clock starts 08:30
 TICK_SIM_S = 20                    # simulated seconds advanced per tick
 TICK_REAL_S = 1.5                  # wall-clock seconds between ticks
-WARMUP_TICKS = 20                  # 30 simulated minutes before the dashboard opens
+WARMUP_TICKS = 90                  # 30 simulated minutes before the dashboard opens
 
 BUS_CAPACITY = 60
 SCHEDULE_SPEED_KMH = 19.0          # timetable pace including stops and signals

@@ -6,6 +6,7 @@ from backend import config as C
 from backend.database import get_repository
 from backend.ml.registry import Models
 from backend.services import eco, predictions, sustainability
+from backend.services.live import LiveTracker
 from backend.services.priority import PriorityPolicy
 from backend.simulation import physics as P
 from backend.simulation.network import ROUTES, SIGNALS
@@ -18,6 +19,7 @@ class SimulationService:
         self.models = models or Models()
         self.repo = get_repository(db_path)
         self.policy = PriorityPolicy()
+        self.live = LiveTracker(self.models)
         self.conventional = World(seed=C.SEED)
         self.smart = World(seed=C.SEED, policy=self.policy)
         self.ticks = 0

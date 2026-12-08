@@ -70,3 +70,17 @@ def test_start_stop(api):
     assert after["status"]["last_error"] is None
     time.sleep(2)
     assert requests.get(f"{api}/simulation/status", timeout=10).json()["ticks"] == after["status"]["ticks"]
+
+
+def test_live_endpoints(api):
+    import time as _t
+    assert requests.get(f"{api}/live", timeout=10).json()["status"] == "no data"
+    bad = requests.post(f"{api}/live/position", json={"lat": 999, "lon": 80}, timeout=10)
+    assert bad.status_code == 422
+    assert requests.post(f"{api}/live/position", data="nope", timeout=10).status_code == 422
+    ok = requests.post(f"{api}/live/position", json={"lat": 12.84, "lon": 80.15, "timestamp": _t.time()}, timeout=10)
+    assert ok.status_code == 200 and ok.json()["status"] == "live"
+    d = requests.post(f"{api}/live/destination", json={"lat": 12.85, "lon": 80.15, "name": "X"}, timeout=10)
+    assert d.json()["destination"]["name"] == "X"
+    assert "timestamp,device" in requests.get(f"{api}/live/export.csv", timeout=10).text
+    assert requests.post(f"{api}/live/reset", timeout=10).json()["status"] == "no data"
